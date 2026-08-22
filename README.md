@@ -1,18 +1,30 @@
+![Java Version](https://img.shields.io/badge/Java-21_LTS-ED8B00?logo=openjdk&logoColor=white)
+![Spring Boot Version](https://img.shields.io/badge/dynamic/xml?url=https%3A%2F%2Fraw.githubusercontent.com%2Fgatomek%2Fproject-flightradar-collector%2Fmain%2Fpom.xml&query=%2F*[local-name()='project']%2F*[local-name()='parent']%2F*[local-name()='version']/text()&label=Spring%20Boot&color=6DB33F&logo=springboot&logoColor=white)
+[![License](https://img.shields.io/github/license/gatomek/project-flightradar-collector)](https://github.com/gatomek/project-flightradar-collector/blob/main/LICENSE)
+![Last Commit](https://img.shields.io/github/last-commit/gatomek/project-flightradar-collector)
+[![Build Status](https://github.com/gatomek/project-flightradar-collector/workflows/CI/badge.svg)](https://github.com/gatomek/project-flightradar-collector/actions?query=workflow%3ACI)
+---
+
 # Radar Collector
 
 Project flightradar collector
 
 ## Repo
+
 https://github.com/gatomek/project-flightradar-collector
 
 ## Dependency Check
 
 ### OWASP
+
 * run manually
+
 ```
 mvn clean install -P dependency-check -DnvdApiKey="NVD_API_KEY"
 ```
+
 ### GitHub Dependabot
+
 * configured at GitHub
 
 ## Links
