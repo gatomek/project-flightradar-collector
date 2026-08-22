@@ -3,6 +3,7 @@
 * linux
 
 ## File system layout
+
 ```
 - 📂 /home
     - 📂 /radar-collector
