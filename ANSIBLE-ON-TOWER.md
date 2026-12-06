@@ -33,3 +33,9 @@ docker --context docker-on-tower compose --file remote-ansible.yml run --rm --bu
 ```sh
 docker --context docker-on-tower compose --file remote-ansible.yml run --rm --build collector-restart
 ```
+
+### Setup ssl updater
+
+```sh
+docker --context docker-on-tower compose --file remote-ansible.yml run --rm --build setup-ssl-updater
+```
