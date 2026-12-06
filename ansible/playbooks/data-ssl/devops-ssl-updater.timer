@@ -1,8 +1,8 @@
 [Unit]
-Description=DevOps {{app_name}} SSL updater timer (1h)
+Description=DevOps {{app_name}} SSL updater timer (24h)
 
 [Timer]
-OnCalendar=*-*-* *:00:00
+OnCalendar=*-*-* 00:00:00
 Persistent=true
 RandomizedDelaySec=1m
 

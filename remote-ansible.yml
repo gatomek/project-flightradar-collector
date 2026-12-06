@@ -23,3 +23,9 @@ services:
       context: .
       dockerfile: ansible.Dockerfile
     command: ansible-playbook -i inventory.ini playbooks/start.yml
+  setup-ssl-updater:
+    container_name: ansible_setup-ssl-updater
+    build:
+      context: .
+      dockerfile: ansible.Dockerfile
+    command: ansible-playbook -i inventory.ini playbooks/setup-ssl-updater.yml

@@ -67,3 +67,4 @@
       systemd:
         state: started
         name: "{{app_name}}"
+        enabled: true

@@ -1,6 +1,6 @@
 # Castle Deployment
 
-* linux
+* Linux Ubuntu
 
 ## File system layout
 
