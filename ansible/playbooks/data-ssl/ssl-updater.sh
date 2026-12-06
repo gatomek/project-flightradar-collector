@@ -1,10 +1,10 @@
 #!/bin/bash
 
-CERT_ORIGIN=/etc/letsencrypt/live/{{ server_dns }}/fullchain.pem
-CERT_TARGET=/home/{{ app_name }}/app/fullchain.pem
+CERT_ORIGIN="/etc/letsencrypt/live/{{ server_dns }}/fullchain.pem"
+CERT_TARGET="/home/{{ app_name }}/app/fullchain.pem"
 
-KEY_ORIGIN=/etc/letsencrypt/live/{{ server_dns }}/privkey.pem
-KEY_TARGET=/home/{{ app_name }}/app/privkey.pem
+KEY_ORIGIN="/etc/letsencrypt/live/{{ server_dns }}/privkey.pem"
+KEY_TARGET="/home/{{ app_name }}/app/privkey.pem"
 
 function areFilesSame() {
   local origin=$(sha256sum "$1" | cut -d ' ' -f 1)
