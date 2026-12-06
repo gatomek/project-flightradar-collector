@@ -25,8 +25,8 @@ function updateFile() {
 }
 
 function updateKeystore() {
-  echo "Generating keystore"
-  openssl pkcs12 -export -out /home/{{ app_name }}/app/keystore.p12 -inkey $1 -in $2 -name {{ app_name }} -passout pass:'eCT2)uZ]^GqJ0ZcMQp.@'
+  echo "Updating keystore"
+  openssl pkcs12 -export -out /home/{{ app_name }}/app/keystore.p12 -inkey $1 -in $2 -name {{ app_name }} -passout pass:'{{ keystore_password }}'
   chown {{ app_name }}:{{ app_name }} /home/{{ app_name }}/app/keystore.p12
   chmod 600 /home/{{ app_name }}/app/keystore.p12
 }
