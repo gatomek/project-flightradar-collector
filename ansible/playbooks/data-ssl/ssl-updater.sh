@@ -11,9 +11,9 @@ function areFilesSame() {
   local target=$(sha256sum "$2" | cut -d ' ' -f 1)
 
   if [[ "$origin" == "$target" ]]; then
-    return 1
-  else
     return 0
+  else
+    return 1
   fi
 }
 
@@ -38,21 +38,19 @@ function restartService() {
 
 areFilesSame $CERT_ORIGIN $CERT_TARGET
 CERT_SAME=$?
-echo $CERT_SAME
 
 areFilesSame $KEY_ORIGIN $KEY_TARGET
 KEY_SAME=$?
-echo $KEY_SAME
 
-if [[ $CERT_SAME -eq 0 ]]; then
+if [[ $CERT_SAME -eq 1 ]]; then
   updateFile $CERT_ORIGIN $CERT_TARGET
 fi
 
-if [[ $KEY_SAME -eq 0 ]]; then
+if [[ $KEY_SAME -eq 1 ]]; then
   updateFile $KEY_ORIGIN $KEY_TARGET
 fi
 
-if [[ $CERT_SAME -eq 0 || $KEY_SAME -eq 0 ]]; then
+if [[ $CERT_SAME -eq 1 || $KEY_SAME -eq 1 ]]; then
   updateKeystore $KEY_TARGET $CERT_TARGET
   restartService
 fi
