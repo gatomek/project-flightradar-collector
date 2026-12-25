@@ -1,6 +1,6 @@
-.github/
-.idea/
-.git/
-DEPLOYMENT/
-http/
-src/
+*
+
+!ansible
+!env
+!target
+!target/radar-collector.jar
