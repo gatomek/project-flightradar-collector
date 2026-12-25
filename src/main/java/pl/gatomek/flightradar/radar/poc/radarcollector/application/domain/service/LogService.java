@@ -1,19 +1,20 @@
 package pl.gatomek.flightradar.radar.poc.radarcollector.application.domain.service;
 
 import lombok.RequiredArgsConstructor;
-import org.springframework.stereotype.Component;
+import org.springframework.stereotype.Service;
 import pl.gatomek.flightradar.radar.poc.radarcollector.application.domain.model.AircraftNotification;
-import pl.gatomek.flightradar.radar.poc.radarcollector.application.port.in.LogPort;
-import pl.gatomek.flightradar.radar.poc.radarcollector.application.port.out.LogQueryPort;
+import pl.gatomek.flightradar.radar.poc.radarcollector.application.domain.model.Category;
+import pl.gatomek.flightradar.radar.poc.radarcollector.application.port.in.LogUseCase;
+import pl.gatomek.flightradar.radar.poc.radarcollector.application.port.out.QueryLogPort;
 
 @RequiredArgsConstructor
-@Component
-public class LogService implements LogPort {
+@Service
+public class LogService implements LogUseCase {
 
-    private final LogQueryPort logQueryPort;
+    private final QueryLogPort queryLogPort;
 
     @Override
-    public AircraftNotification getLogs() {
-        return logQueryPort.getLogs();
+    public AircraftNotification getLogs(Category category) {
+        return queryLogPort.getLogs(category);
     }
 }

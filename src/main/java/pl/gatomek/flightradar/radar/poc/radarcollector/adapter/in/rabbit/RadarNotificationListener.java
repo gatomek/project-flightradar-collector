@@ -7,7 +7,7 @@ import org.springframework.amqp.core.MessageProperties;
 import org.springframework.amqp.rabbit.annotation.RabbitListener;
 import org.springframework.stereotype.Component;
 import pl.gatomek.flightradar.radar.poc.radarcollector.application.domain.model.AircraftNotification;
-import pl.gatomek.flightradar.radar.poc.radarcollector.application.port.in.NotificationPort;
+import pl.gatomek.flightradar.radar.poc.radarcollector.application.port.in.NotificationUseCase;
 import tools.jackson.databind.ObjectMapper;
 
 import java.io.ByteArrayInputStream;
@@ -21,11 +21,11 @@ import java.util.zip.GZIPInputStream;
 @Component
 public class RadarNotificationListener {
     private static final String GZIP = "gzip";
-    private static final String RADAR_DATA = "RADAR_DATA";
+    private static final String NOTIFICATION_QUEUE_NAME = "RADAR_DATA";
     private final ObjectMapper objectMapper;
-    private final NotificationPort notificationPort;
+    private final NotificationUseCase notificationUseCase;
 
-    @RabbitListener(queues = RADAR_DATA)
+    @RabbitListener(queues = NOTIFICATION_QUEUE_NAME)
     public void receiveMessage(Message message) {
         MessageProperties messageProperties = message.getMessageProperties();
 
@@ -33,7 +33,7 @@ public class RadarNotificationListener {
             String contentEncoding = messageProperties.getContentEncoding();
             if (GZIP.equals(contentEncoding)) {
                 AircraftNotification an = fromGZip(message.getBody());
-                notificationPort.notify(an);
+                notificationUseCase.notify(an);
                 return;
             }
 
