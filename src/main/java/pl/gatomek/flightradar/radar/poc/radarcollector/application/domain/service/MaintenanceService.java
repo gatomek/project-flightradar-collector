@@ -3,16 +3,16 @@ package pl.gatomek.flightradar.radar.poc.radarcollector.application.domain.servi
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import pl.gatomek.flightradar.radar.poc.radarcollector.application.port.in.MaintenancePort;
-import pl.gatomek.flightradar.radar.poc.radarcollector.application.port.out.CleanUpDataPort;
+import pl.gatomek.flightradar.radar.poc.radarcollector.application.port.out.CommandLogPort;
 
 @RequiredArgsConstructor
 @Service
 class MaintenanceService implements MaintenancePort {
 
-    private final CleanUpDataPort cleanUpDataPort;
+    private final CommandLogPort commandLogPort;
 
     @Override
     public void maintain() {
-        cleanUpDataPort.cleanUp();
+        commandLogPort.cleanUp();
     }
 }

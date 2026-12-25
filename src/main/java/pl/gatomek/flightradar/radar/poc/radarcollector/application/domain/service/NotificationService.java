@@ -6,7 +6,7 @@ import pl.gatomek.flightradar.radar.poc.radarcollector.application.domain.model.
 import pl.gatomek.flightradar.radar.poc.radarcollector.application.domain.model.AircraftNotification;
 import pl.gatomek.flightradar.radar.poc.radarcollector.application.domain.tools.LogExtender;
 import pl.gatomek.flightradar.radar.poc.radarcollector.application.port.in.NotificationPort;
-import pl.gatomek.flightradar.radar.poc.radarcollector.application.port.out.NotificationCommandPort;
+import pl.gatomek.flightradar.radar.poc.radarcollector.application.port.out.CommandLogPort;
 
 import java.time.Instant;
 import java.util.List;
@@ -14,7 +14,7 @@ import java.util.List;
 @Service
 @RequiredArgsConstructor
 public class NotificationService implements NotificationPort {
-    private final NotificationCommandPort notificationCommandPort;
+    private final CommandLogPort commandLogPort;
 
     @Override
     public void notify(AircraftNotification an) {
@@ -23,6 +23,6 @@ public class NotificationService implements NotificationPort {
                 .map(LogExtender::toExtended)
                 .toList();
 
-        notificationCommandPort.notify(notificationTimestamp, logs);
+        commandLogPort.notify(notificationTimestamp, logs);
     }
 }

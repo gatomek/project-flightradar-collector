@@ -5,6 +5,8 @@ import pl.gatomek.flightradar.radar.poc.radarcollector.application.domain.model.
 import java.time.Instant;
 import java.util.List;
 
-public interface NotificationCommandPort {
+public interface CommandLogPort {
     void notify(Instant timestamp, List<AircraftExtendedLog> aircraftLogs);
+
+    void cleanUp();
 }

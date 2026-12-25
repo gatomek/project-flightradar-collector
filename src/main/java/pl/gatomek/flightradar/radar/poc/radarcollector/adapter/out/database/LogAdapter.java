@@ -5,9 +5,8 @@ import pl.gatomek.flightradar.radar.poc.radarcollector.application.domain.model.
 import pl.gatomek.flightradar.radar.poc.radarcollector.application.domain.model.AircraftLog;
 import pl.gatomek.flightradar.radar.poc.radarcollector.application.domain.model.AircraftNotification;
 import pl.gatomek.flightradar.radar.poc.radarcollector.application.domain.model.Category;
-import pl.gatomek.flightradar.radar.poc.radarcollector.application.port.out.CleanUpDataPort;
-import pl.gatomek.flightradar.radar.poc.radarcollector.application.port.out.LogQueryPort;
-import pl.gatomek.flightradar.radar.poc.radarcollector.application.port.out.NotificationCommandPort;
+import pl.gatomek.flightradar.radar.poc.radarcollector.application.port.out.QueryLogPort;
+import pl.gatomek.flightradar.radar.poc.radarcollector.application.port.out.CommandLogPort;
 
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
@@ -19,7 +18,7 @@ import java.util.concurrent.locks.ReentrantReadWriteLock;
 import java.util.stream.Stream;
 
 @Component
-class DataBase implements NotificationCommandPort, LogQueryPort, CleanUpDataPort {
+class LogAdapter implements CommandLogPort, QueryLogPort {
 
     private final Map<String, AircraftExtendedLog> cache = HashMap.newHashMap(2500);
     private final ReentrantReadWriteLock readWriteLock = new ReentrantReadWriteLock();
