@@ -21,11 +21,11 @@ import java.util.zip.GZIPInputStream;
 @Component
 public class RadarNotificationListener {
     private static final String GZIP = "gzip";
-    private static final String RADAR_DATA = "RADAR_DATA";
+    private static final String NOTIFICATION_QUEUE_NAME = "RADAR_DATA";
     private final ObjectMapper objectMapper;
     private final NotificationPort notificationPort;
 
-    @RabbitListener(queues = RADAR_DATA)
+    @RabbitListener(queues = NOTIFICATION_QUEUE_NAME)
     public void receiveMessage(Message message) {
         MessageProperties messageProperties = message.getMessageProperties();
 
