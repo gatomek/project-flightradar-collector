@@ -6,7 +6,8 @@ import org.springframework.amqp.core.Message;
 import org.springframework.amqp.core.MessageProperties;
 import org.springframework.amqp.rabbit.annotation.RabbitListener;
 import org.springframework.stereotype.Component;
-import pl.gatomek.flightradar.radar.poc.radarcollector.application.domain.model.AircraftNotification;
+import pl.gatomek.flightradar.radar.poc.radarcollector.adapter.in.rabbit.mapper.RabbitAircraftNotificationMapper;
+import pl.gatomek.flightradar.radar.poc.radarcollector.adapter.in.rabbit.model.AircraftNotificationDto;
 import pl.gatomek.flightradar.radar.poc.radarcollector.application.port.in.NotificationUseCase;
 import tools.jackson.databind.ObjectMapper;
 
@@ -24,6 +25,7 @@ public class RadarNotificationListener {
     private static final String NOTIFICATION_QUEUE_NAME = "RADAR_DATA";
     private final ObjectMapper objectMapper;
     private final NotificationUseCase notificationUseCase;
+    private final RabbitAircraftNotificationMapper mapper;
 
     @RabbitListener(queues = NOTIFICATION_QUEUE_NAME)
     public void receiveMessage(Message message) {
@@ -32,8 +34,7 @@ public class RadarNotificationListener {
         try {
             String contentEncoding = messageProperties.getContentEncoding();
             if (GZIP.equals(contentEncoding)) {
-                AircraftNotification an = fromGZip(message.getBody());
-                notificationUseCase.notify(an);
+                notificationUseCase.notify(mapper.toDomain(fromGZip(message.getBody())));
                 return;
             }
 
@@ -44,11 +45,11 @@ public class RadarNotificationListener {
         }
     }
 
-    private AircraftNotification fromGZip(byte[] bytes) throws IOException {
+    private AircraftNotificationDto fromGZip(byte[] bytes) throws IOException {
         try (ByteArrayInputStream byteArrayInputStream = new ByteArrayInputStream(bytes);
              GZIPInputStream gzipInputStream = new GZIPInputStream(byteArrayInputStream);
              InputStreamReader inputStreamReader = new InputStreamReader(gzipInputStream, StandardCharsets.UTF_8)) {
-            return objectMapper.readValue(inputStreamReader, AircraftNotification.class);
+            return objectMapper.readValue(inputStreamReader, AircraftNotificationDto.class);
         }
     }
 }
